@@ -87,7 +87,7 @@ function chips(el,items,cur,fn){el.querySelectorAll('.chip').forEach(n=>n.remove
 function render(){
  const q=document.getElementById('q').value.trim().toLowerCase();
  const list=PRODUCTS.filter(p=>(fa==='all'||p.audience===fa)&&(fs==='all'||p.scents.includes(fs))&&(fp==='all'||(p.priceCents!=null&&(fp==='601'?p.priceCents>60000:p.priceCents<=Number(fp)*100)))&&(!q||p.name.toLowerCase().includes(q)||p.scents.join(' ').toLowerCase().includes(q)||(p.detail||'').toLowerCase().includes(q)));
- document.getElementById('count').textContent=list.length+' perfume(s) encontrado(s) · '+PRODUCTS.length+' no catálogo';
+ document.getElementById('count').textContent=list.length+' perfume(s) encontrado(s) · '+PRODUCTS.length+' no catálogo · '+PRODUCTS.reduce((s,p)=>s+(p.quantity||0),0)+' unidades em estoque';
  const g=document.getElementById('grid'); g.innerHTML='';
  list.forEach(p=>{
   const card=document.createElement('div'); card.className='card';
