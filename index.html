@@ -6,11 +6,14 @@
 <title>Vitrine da Eva — Perfumes O Boticário, Natura e Eudora</title>
 <meta name="description" content="Catálogo de perfumes lacrados da Eva: O Boticário, Natura e Eudora. Busque por nome ou cheiro e peça pelo WhatsApp.">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#2b2118;--muted:#8a7a68;--gold:#b8860b;--gold2:#d4af37;--red:#c0392b;--orange:#e67e22;--line:#eadfce}
-*{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,#3a2a18,#6b4f27);color:#fff;padding:28px 16px 22px;text-align:center}
+:root{--bg:#faf7f2;--card:#fff;--ink:#2b2118;--muted:#8a7a68;--gold:#b8860b;--gold2:#d4af37;--red:#c0392b;--orange:#e67e22;--line:#eadfce;--hdr:linear-gradient(135deg,#3a2a18,#6b4f27);--hdrp:#f0e3c8;--deep:#6b4f27;--tagbg:#f4ead2;--mono:linear-gradient(135deg,#efe3c2,#d9be7a)}
+body[data-aud="masculino"]{--bg:#eef4fb;--muted:#5b7290;--gold:#1d6fb8;--gold2:#4aa3e0;--line:#cfdff2;--hdr:linear-gradient(135deg,#0d2f52,#1d6fb8);--hdrp:#d7e9fa;--deep:#0d4d80;--tagbg:#dcebfb;--mono:linear-gradient(135deg,#d7e9fa,#a9cdf2)}
+body[data-aud="feminino"]{--bg:#fdf1f5;--muted:#96677c;--gold:#c2437f;--gold2:#e87dab;--line:#f3d3e0;--hdr:linear-gradient(135deg,#6e1f45,#c2437f);--hdrp:#fadfea;--deep:#9c2b63;--tagbg:#fbe0ec;--mono:linear-gradient(135deg,#fadfea,#f5bcd6)}
+body[data-aud="unissex"]{--bg:#f3f1fb;--muted:#77688f;--gold:#7a5fb0;--gold2:#a58fd6;--line:#ddd3f2;--hdr:linear-gradient(135deg,#274b8f,#b04a86);--hdrp:#e9e2fa;--deep:#5b3f8f;--tagbg:#e7defa;--mono:linear-gradient(135deg,#cfdcf7,#f3c6dd)}
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);transition:background .35s ease}
+header{background:var(--hdr);color:#fff;padding:28px 16px 22px;text-align:center;transition:background .35s ease}
 header h1{margin:0;font-size:2rem;letter-spacing:.5px} header h1 span{color:var(--gold2)}
-header p{margin:8px 0 0;color:#f0e3c8}
+header p{margin:8px 0 0;color:var(--hdrp)}
 .contacts{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .contacts a,.contacts button{background:var(--gold2);color:#2b2118;border:none;padding:10px 16px;border-radius:999px;font-weight:bold;text-decoration:none;cursor:pointer;font-size:.95rem}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
@@ -23,13 +26,13 @@ header p{margin:8px 0 0;color:#f0e3c8}
 .count{color:var(--muted);margin:6px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(60,40,10,.06)}
-.mono{height:90px;border-radius:10px;background:linear-gradient(135deg,#efe3c2,#d9be7a);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#6b4f27;font-weight:bold}
+.mono{height:90px;border-radius:10px;background:var(--mono);display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--deep);font-weight:bold}
 .card h3{margin:2px 0 0;font-size:1.08rem}
 .detail{color:var(--muted);font-size:.9rem}
-.price{font-size:1.25rem;font-weight:bold;color:#6b4f27}
+.price{font-size:1.25rem;font-weight:bold;color:var(--deep)}
 .qty{font-size:.88rem;color:var(--muted)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{background:#f4ead2;color:#6b4f27;border-radius:999px;padding:3px 9px;font-size:.78rem}
+.tag{background:var(--tagbg);color:var(--deep);border-radius:999px;padding:3px 9px;font-size:.78rem}
 .badge{font-weight:bold;font-size:.8rem;padding:5px 9px;border-radius:8px;text-align:center}
 .badge.limited{background:linear-gradient(90deg,#b8860b,#e5c65b);color:#2b2118}
 .badge.last{background:var(--red);color:#fff}
@@ -84,6 +87,7 @@ const prices=[['all','Qualquer valor'],['100','Até R$ 100'],['200','Até R$ 200
 const brl=c=>c==null?'':('R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
 function chips(el,items,cur,fn){el.querySelectorAll('.chip').forEach(n=>n.remove());items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>fn(v);el.appendChild(b);});}
 function render(){
+ document.body.dataset.aud=fa;
  const q=document.getElementById('q').value.trim().toLowerCase();
  const list=PRODUCTS.filter(p=>(fa==='all'||p.audience===fa)&&(fs==='all'||p.scents.includes(fs))&&(fp==='all'||(p.priceCents!=null&&(fp==='601'?p.priceCents>60000:p.priceCents<=Number(fp)*100)))&&(!q||p.name.toLowerCase().includes(q)||p.scents.join(' ').toLowerCase().includes(q)||(p.detail||'').toLowerCase().includes(q)));
  document.getElementById('count').textContent=list.length+' perfume(s) encontrado(s) · '+PRODUCTS.length+' no catálogo · '+PRODUCTS.reduce((s,p)=>s+(p.quantity||0),0)+' unidades em estoque';
