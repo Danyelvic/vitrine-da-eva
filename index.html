@@ -60,6 +60,7 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 <div class="searchbar"><input id="q" type="search" placeholder="🔎 Pesquisar perfume ou cheiro... (ex.: Malbec, Floral, Lily)"></div>
 <div class="chips" id="aud"><span class="lbl">Público:</span></div>
 <div class="chips" id="scn"><span class="lbl">Cheiro:</span></div>
+<div class="chips" id="prc"><span class="lbl">Preço:</span></div>
 <div class="count" id="count"></div>
 <div class="grid" id="grid"></div>
 </div>
@@ -79,12 +80,13 @@ const PRODUCTS = [{"id": 1, "name": "Quasar Brave", "detail": "Desodorante Colô
 const EVA='5543991021266', DANY='5543996343801';
 const auds=[['all','Todos'],['masculino','Masculinos'],['feminino','Femininos'],['unissex','Unissex']];
 const scents=['Amadeirado','Floral','Fresco','Fougère','Oriental','Doce','Frutal','Especiado','Ambarado','Aromático','Chipre'];
-let fa='all', fs='all';
+let fa='all', fs='all', fp='all';
+const prices=[['all','Qualquer valor'],['100','Até R$ 100'],['200','Até R$ 200'],['300','Até R$ 300'],['400','Até R$ 400'],['500','Até R$ 500'],['600','Até R$ 600'],['601','Acima de R$ 600']];
 const brl=c=>c==null?'':('R$ '+(c/100).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
 function chips(el,items,cur,fn){el.querySelectorAll('.chip').forEach(n=>n.remove());items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>fn(v);el.appendChild(b);});}
 function render(){
  const q=document.getElementById('q').value.trim().toLowerCase();
- const list=PRODUCTS.filter(p=>(fa==='all'||p.audience===fa)&&(fs==='all'||p.scents.includes(fs))&&(!q||p.name.toLowerCase().includes(q)||p.scents.join(' ').toLowerCase().includes(q)||(p.detail||'').toLowerCase().includes(q)));
+ const list=PRODUCTS.filter(p=>(fa==='all'||p.audience===fa)&&(fs==='all'||p.scents.includes(fs))&&(fp==='all'||(p.priceCents!=null&&(fp==='601'?p.priceCents>60000:p.priceCents<=Number(fp)*100)))&&(!q||p.name.toLowerCase().includes(q)||p.scents.join(' ').toLowerCase().includes(q)||(p.detail||'').toLowerCase().includes(q)));
  document.getElementById('count').textContent=list.length+' perfume(s) encontrado(s) · '+PRODUCTS.length+' no catálogo';
  const g=document.getElementById('grid'); g.innerHTML='';
  list.forEach(p=>{
@@ -100,6 +102,7 @@ function render(){
  });
  chips(document.getElementById('aud'),auds,fa,v=>{fa=v;render();});
  chips(document.getElementById('scn'),[['all','Todos'],...scents.map(s=>[s,s])],fs,v=>{fs=v;render();});
+ chips(document.getElementById('prc'),prices,fp,v=>{fp=v;render();});
 }
 function msg(p){return 'Oi! Quero o '+p.name+' ('+(p.detail||'')+')'+(p.priceCents==null?'':' por '+brl(p.priceCents))+'. Ainda tem disponível?';}
 let cur=null;
