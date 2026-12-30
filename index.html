@@ -76,7 +76,7 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 <a href="https://wa.me/5543996343801?text=Oi%2C%20Danyel!%20Vim%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Danyel · (43) 99634-3801</a>
 </div>
 </header>
-<div class="tabs"><button class="tabbtn on" id="tab-cat" onclick="showTab('cat')">🛍️ Catálogo</button><button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button><button class="tabbtn" id="tab-care" onclick="showTab('care')">🧴 Cremes e Cuidados</button></div>
+<div class="tabs"><button class="tabbtn on" id="tab-cat" onclick="showTab('cat')">🛍️ Perfumes</button><button class="tabbtn" id="tab-care" onclick="showTab('care')">🧴 Cremes e Cuidados</button><button class="tabbtn" id="tab-about" onclick="showTab('about')">💛 Sobre Nós</button><button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button></div>
 <div class="wrap">
 <div id="view-catalog">
 <div class="searchbar"><input id="q" type="search" placeholder="🔎 Pesquisar perfume ou cheiro... (ex.: Malbec, Floral, Lily)"></div>
@@ -100,6 +100,17 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 <h2>🧴 Cremes e Cuidados</h2>
 <div class="qrcard" style="max-width:420px;margin:10px auto">
 <div class="qrsoon" style="width:auto;height:auto;padding:26px 16px">🚧 Em breve!<br><br>A Eva também tem cremes, loções e outros cuidados — essa parte da vitrine está sendo preparada e logo, logo os produtos aparecem aqui. 💛</div>
+</div>
+</div>
+
+<div id="view-about" class="share" hidden>
+<h2>💛 Sobre Nós</h2>
+<div style="text-align:left;line-height:1.65;font-size:1rem">
+<p>A <strong>Vitrine da Eva</strong> nasceu do trabalho da <strong>Eva</strong>, revendedora <strong>O Boticário, Natura e Eudora há mais de 3 anos</strong>. Nesse tempo, ela construiu uma clientela fiel do jeito mais bonito: com atendimento de verdade, de quem conhece cada produto e indica aquilo que combina com você — sem pressa e sem empurrar nada.</p>
+<p>A Eva <strong>não tem loja física</strong>: a vitrine dela é aqui, neste site, aberta a qualquer hora. E quem é da <strong>região do Cafezal, em Londrina</strong>, ainda tem um privilégio: pode ser atendido <strong>pessoalmente, na casa dela</strong>, com o mesmo carinho de sempre.</p>
+<p>Pedir é simples: navegou pela vitrine, escolheu o seu produto e tocou em <strong>“Quero esse”</strong> — pronto, você é encaminhado direto pro <strong>WhatsApp</strong> pra falar com a Eva ou com o Danyel e combinar pagamento e entrega, sem cadastro e sem complicação.</p>
+<p>E o <strong>Danyel</strong>? É o suporte da Eva: cuida deste site, organiza os pedidos e dá aquela força nas vendas, pra que ela possa se dedicar ao que faz de melhor — <strong>cuidar de você</strong>.</p>
+<p style="text-align:center"><strong>Obrigado pela visita e pela confiança! 💛</strong></p>
 </div>
 </div>
 </div>
@@ -153,7 +164,7 @@ document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='
 document.getElementById('q').addEventListener('input',render);
 render();
 
-function showTab(t){document.getElementById('view-catalog').hidden=(t!=='cat');document.getElementById('view-share').hidden=(t!=='share');document.getElementById('view-care').hidden=(t!=='care');document.getElementById('tab-cat').classList.toggle('on',t==='cat');document.getElementById('tab-share').classList.toggle('on',t==='share');document.getElementById('tab-care').classList.toggle('on',t==='care');window.scrollTo({top:0,behavior:'smooth'});}
+function showTab(t){document.getElementById('view-catalog').hidden=(t!=='cat');document.getElementById('view-share').hidden=(t!=='share');document.getElementById('view-care').hidden=(t!=='care');document.getElementById('view-about').hidden=(t!=='about');document.getElementById('tab-cat').classList.toggle('on',t==='cat');document.getElementById('tab-share').classList.toggle('on',t==='share');document.getElementById('tab-care').classList.toggle('on',t==='care');document.getElementById('tab-about').classList.toggle('on',t==='about');window.scrollTo({top:0,behavior:'smooth'});}
 function copyLink(){var b=document.getElementById('copybtn');var url='https://danyelvic.github.io/vitrine-da-eva/';function ok(){b.textContent='✅ Copiado!';setTimeout(function(){b.textContent='📋 Copiar link';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok).catch(function(){prompt('Copie o link:',url);});}else{prompt('Copie o link:',url);}}
 </script>
 </body>
