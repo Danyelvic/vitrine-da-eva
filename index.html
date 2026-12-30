@@ -50,6 +50,21 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 .box button{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .msg{background:#f7f2e7;border:1px dashed var(--gold);border-radius:10px;padding:10px;font-size:.9rem;word-break:break-word}
 .phwrap{position:relative;height:190px}.phwrap .mono{position:absolute;inset:0;height:auto}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;border-radius:10px}
+
+.tabs{display:flex;gap:8px;justify-content:center;padding:14px 12px 0}
+.tabbtn{padding:9px 20px;border-radius:999px;border:1.5px solid var(--gold);background:#fff;color:#6b5a43;font-weight:600;cursor:pointer;font-size:.95rem}
+.tabbtn.on{background:var(--gold);color:#fff}
+.share{max-width:640px;margin:0 auto;padding:18px 14px 8px;text-align:center}
+.share h2{margin:4px 0 14px}
+.linkbox{display:flex;gap:8px;align-items:stretch;margin-bottom:22px}
+.linkbox input{flex:1;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:.92rem;background:#fff;color:#333;min-width:0}
+.linkbox button{padding:11px 16px;border-radius:10px;border:none;background:var(--gold);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.qrcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 10px}
+.qrcard h3{margin:0 0 10px;font-size:1rem}
+.qrcard img{width:150px;height:150px}
+.qrcard p{margin:8px 0 0;color:#8a7a68;font-size:.88rem}
+.qrsoon{width:150px;height:150px;margin:0 auto;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#8a7a68;font-size:.85rem;padding:10px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -61,13 +76,25 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 <a href="https://wa.me/5543996343801?text=Oi%2C%20Danyel!%20Vim%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Danyel · (43) 99634-3801</a>
 </div>
 </header>
+<div class="tabs"><button class="tabbtn on" id="tab-cat" onclick="showTab('cat')">🛍️ Catálogo</button><button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button></div>
 <div class="wrap">
+<div id="view-catalog">
 <div class="searchbar"><input id="q" type="search" placeholder="🔎 Pesquisar perfume ou cheiro... (ex.: Malbec, Floral, Lily)"></div>
 <div class="chips" id="aud"><span class="lbl">Público:</span></div>
 <div class="chips" id="scn"><span class="lbl">Cheiro:</span></div>
 <div class="chips" id="prc"><span class="lbl">Preço:</span></div>
 <div class="count" id="count"></div>
 <div class="grid" id="grid"></div>
+</div>
+<div id="view-share" class="share" hidden>
+<h2>Compartilhe a Vitrine da Eva</h2>
+<div class="linkbox"><input id="sitelink" readonly value="https://danyelvic.github.io/vitrine-da-eva/"><button id="copybtn" onclick="copyLink()">📋 Copiar link</button></div>
+<div class="qrgrid">
+<div class="qrcard"><h3>💬 Falar com a Eva</h3><img src="data:image/png;base64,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" alt="QR Code do WhatsApp da Eva"><p>WhatsApp · (43) 99102-1266</p></div>
+<div class="qrcard"><h3>💬 Falar com o Danyel</h3><img src="data:image/png;base64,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" alt="QR Code do WhatsApp do Danyel"><p>WhatsApp · (43) 99634-3801</p></div>
+<div class="qrcard"><h3>💠 Pagar com Pix</h3><div class="qrsoon">QR Code do Pix<br>em breve</div><p>Chave Pix sendo definida</p></div>
+</div>
+</div>
 </div>
 <footer>Vitrine da Eva · Peça pelo WhatsApp e combine a entrega · Londrina/PR</footer>
 <div class="modal" id="modal"><div class="box">
@@ -118,6 +145,9 @@ document.getElementById('mclose').onclick=()=>document.getElementById('modal').c
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('open');});
 document.getElementById('q').addEventListener('input',render);
 render();
+
+function showTab(t){document.getElementById('view-catalog').hidden=(t!=='cat');document.getElementById('view-share').hidden=(t!=='share');document.getElementById('tab-cat').classList.toggle('on',t==='cat');document.getElementById('tab-share').classList.toggle('on',t==='share');window.scrollTo({top:0,behavior:'smooth'});}
+function copyLink(){var b=document.getElementById('copybtn');var url='https://danyelvic.github.io/vitrine-da-eva/';function ok(){b.textContent='✅ Copiado!';setTimeout(function(){b.textContent='📋 Copiar link';},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok).catch(function(){prompt('Copie o link:',url);});}else{prompt('Copie o link:',url);}}
 </script>
 </body>
 </html>
