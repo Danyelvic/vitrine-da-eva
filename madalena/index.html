@@ -26,7 +26,8 @@
   .embreve p { color:#2f4f74; line-height:1.6; }
   .logo { font-size:40px; }
   .contatos { display:flex; gap:10px; margin:18px 0 4px; }
-  .whats { flex:1; min-width:0; display:block; text-align:center; padding:13px 4px; border-radius:14px; background:#22c55e; color:#fff; font-weight:700; text-decoration:none; font-size:clamp(.64rem,3vw,.95rem); white-space:nowrap; overflow:hidden; box-shadow:0 4px 14px rgba(30,58,95,.18); }
+  .whats { flex:1; min-width:0; display:block; text-align:center; padding:11px 4px; border-radius:14px; background:#22c55e; color:#fff; font-weight:700; text-decoration:none; font-size:clamp(.8rem,3.6vw,.98rem); line-height:1.25; box-shadow:0 4px 14px rgba(30,58,95,.18); }
+  .whats .num { display:block; font-size:.84em; font-weight:600; margin-top:2px; letter-spacing:.3px; }
   .whats.sec { background:#0284c7; }
   .qrgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:14px; }
   .share-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:14px; }
@@ -47,8 +48,8 @@
 </header>
 <div class="wrap">
   <div class="contatos">
-    <a class="whats" href="https://wa.me/5543988163649?text=Ol%C3%A1%2C%20Madalena%21%20Vim%20do%20Bazar%20da%20Igreja%2C%20no%20Shopping%20Brasilinos%2C%20e%20quero%20saber%20mais.">💬 Falar com a Madalena · (43) 98816-3649</a>
-    <a class="whats sec" href="https://wa.me/5543991021266?text=Ol%C3%A1%2C%20Eva%21%20Vim%20do%20Bazar%20da%20Igreja%2C%20no%20Shopping%20Brasilinos%2C%20e%20quero%20saber%20mais.">💬 Falar com a Eva · (43) 99102-1266</a>
+    <a class="whats" href="https://wa.me/5543988163649?text=Ol%C3%A1%2C%20Madalena%21%20Vim%20do%20Bazar%20da%20Igreja%2C%20no%20Shopping%20Brasilinos%2C%20e%20quero%20saber%20mais.">💬 Falar com a Madalena<span class="num">(43) 98816-3649</span></a>
+    <a class="whats sec" href="https://wa.me/5543991021266?text=Ol%C3%A1%2C%20Eva%21%20Vim%20do%20Bazar%20da%20Igreja%2C%20no%20Shopping%20Brasilinos%2C%20e%20quero%20saber%20mais.">💬 Falar com a Eva<span class="num">(43) 99102-1266</span></a>
   </div>
   <div class="tabs">
     <button class="tabbtn on" id="tab-roupas" onclick="showTab('roupas')">👗 Roupas</button>
