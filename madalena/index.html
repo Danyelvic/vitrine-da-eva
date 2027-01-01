@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bazar da Madalena — Shopping Brasilinos</title>
+<meta name="description" content="Bazar da Madalena: roupas do bazar da Madalena, na Zona Norte de Londrina/PR. Parte do Shopping Brasilinos.">
+<meta name="theme-color" content="#171233">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:radial-gradient(1200px 600px at 50% -80px,#3b1470 0%,rgba(59,20,112,0) 60%),linear-gradient(180deg,#120e2a 0%,#171233 45%,#0d0a1f 100%); color:#f5f2ff; min-height:100vh; }
+  header { text-align:center; padding:30px 20px 6px; }
+  header .logo { font-size:50px; }
+  header h1 { font-size:31px; font-weight:800; background:linear-gradient(90deg,#22d3ee,#a855f7,#ec4899); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; margin-top:6px; }
+  header p.sub { font-size:16px; color:#d7d2f2; margin-top:6px; line-height:1.5; }
+  .wrap { max-width:640px; margin:0 auto; padding:16px 14px 30px; }
+  .contatos { display:flex; flex-direction:column; gap:10px; margin:14px 0 6px; }
+  .whats { display:flex; align-items:center; justify-content:center; gap:8px; background:#25d366; color:#fff; font-weight:800; font-size:16.5px; text-decoration:none; padding:14px 18px; border-radius:16px; box-shadow:0 4px 14px rgba(37,211,102,.35); }
+  .whats.sec { background:#2a2560; box-shadow:0 4px 14px rgba(0,0,0,.4); border:1.5px solid #6d64a8; }
+  .tabs { display:flex; gap:8px; margin:16px 0 6px; }
+  .tabbtn { flex:1; padding:13px 6px; border-radius:14px; border:2px solid #6d64a8; background:transparent; color:#cfc8ee; font-size:15.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .tabbtn.on { background:linear-gradient(90deg,#0891b2,#7c3aed); color:#fff; border-color:transparent; }
+  .embreve { text-align:center; padding:38px 18px; color:#b3aede; font-size:16.5px; line-height:1.6; border:2px dashed #6d64a8; border-radius:18px; margin-top:14px; background:rgba(255,255,255,.03); }
+  .embreve .big { font-size:44px; display:block; margin-bottom:10px; }
+  .qrgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:480px){ .qrgrid{ grid-template-columns:1fr; } }
+  .qrcard { background:#201b40; border:1px solid rgba(255,255,255,.10); border-radius:18px; padding:16px 12px; text-align:center; }
+  .qrcard h3 { font-size:16px; margin-bottom:10px; }
+  .qrcard img { width:100%; max-width:210px; background:#fff; border-radius:10px; padding:6px; }
+  .qrcard p { color:#b3aede; font-size:13.5px; margin-top:8px; line-height:1.5; }
+  .qrcard .pix-ph { height:210px; display:flex; align-items:center; justify-content:center; font-size:52px; background:rgba(255,255,255,.04); border:2px dashed #6d64a8; border-radius:10px; }
+  footer { text-align:center; padding:10px 20px 36px; font-size:13.5px; color:#8f89b5; line-height:1.6; }
+</style>
+</head>
+<body>
+<a href="../" style="display:block;position:sticky;top:0;z-index:999;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-weight:800;text-decoration:none;font-size:19px;text-align:center;padding:17px 12px;box-shadow:0 4px 16px rgba(0,0,0,.35);letter-spacing:.3px;">⬅ VOLTAR AO SHOPPING BRASILINOS</a>
+<header>
+  <div class="logo">👗</div>
+  <h1>Bazar da Madalena</h1>
+  <p class="sub">Roupas do bazar da Madalena<br>📍 Zona Norte · Londrina/PR</p>
+</header>
+<div class="wrap">
+  <div class="contatos">
+    <a class="whats" href="https://wa.me/5543988163649?text=Oi%2C%20Madalena%21%20Vim%20do%20Shopping%20Brasilinos%2C%20pelo%20Bazar%20da%20Madalena.">💬 Falar com a Madalena · (43) 98816-3649</a>
+    <a class="whats sec" href="https://wa.me/5543996343801?text=Oi%2C%20Danyel%21%20Vim%20do%20Shopping%20Brasilinos%2C%20pelo%20Bazar%20da%20Madalena.">💬 Falar com o Danyel · (43) 99634-3801</a>
+  </div>
+  <div class="tabs">
+    <button class="tabbtn on" id="tab-roupas" onclick="showTab('roupas')">👗 Roupas</button>
+    <button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button>
+    <button class="tabbtn" id="tab-igreja" onclick="showTab('igreja')">⛪ Igreja</button>
+  </div>
+
+  <div id="view-roupas">
+    <div class="embreve"><span class="big">👗</span><strong>Em breve!</strong><br>As roupas do bazar vão aparecer aqui, com foto e preço.<br>Enquanto isso, chama a Madalena no WhatsApp aí em cima que ela te mostra o que tem. 💛</div>
+  </div>
+
+  <div id="view-share" hidden>
+    <div class="qrgrid">
+      <div class="qrcard"><h3>📱 Entre direto no Shopping Brasilinos</h3><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAADBElEQVR4nO2cQYrcPBCFv/pt6KUMfYA5in2z8N/MPkofIGAtB2ReFiV5uglJJ9BpbCgtjN3+Fg/elKwqlcbE34zlv7/CIfjgg/+nfLY6JsBsAMg9ZmbGMkB7379HT/Av5jtJkoDNpBVYPgqMKjCuwCjJXxxSf/DP+Bqc+SKbAPt269Gce2wCPMSnN+oJ/lV8//C0mZZhRctHwca59CJfyzv1BP9avv/5p60HDJGvsnF+sPdw+oP//XB/W5LUFca1Phnp01isK5AE5HfoCf71/ObLYwBsyr1fGG8X+fpqMbO6sD6i/uB/PfoanABkELQJeRkwLR+F+xLI0fQH/5Rvua5N6dOAzS+a6eThvGfHh9Qf/O/5VJBU0AywDI9AKu2So75xPh6vW4ySvKDhXvqLTq3I0QmSpPlo+oN/MqqNa73TzL3n0toew98z8tTSpEdtDVPG5rQjM7v7R9Mf/JNRfUulRrKHaarTdfutoJnw93y8x++djXWl1en++6vqefh7Nr59XAGPWuiql+70vn52k4+mP/gno8Zv2wusJnsk635qju/vGfk6Ie+T9Nejv93trmuuo+kP/sloYbrbqDpJt5wJj9/Ij07NZ7OaEGXzJg79P4DZRwHYjPEW9avz8ff579gypa9ylqe+c+Mifs/G0ypUtQmrzsV7fgTwVaQMf8/G31Ul70pXapXohyQp4ve8fCpozmaQPs2mfJFvHE75orq/EPtHJ+Rr/9W4IhsFLMMqb80hrVjdDu6KyNc36An+tXx/tyFIHhDZ/A5yX0TuCuQrBt0b9AT/cv7r/EKrT5oNtfBhNoBNQP07OKD+4J/w+/mFbGbf1s00p+I97y0/2sw77Q6pP/hfD//+GnQF6IrfjbeLWKbNGNfBGyu1DOsb9AT/Wr7t8O4FSd/mTfX80Vc7R+wvnJL/+fxC+m5A7+cXGNdrMVLp60mGo+kP/k/4VtDYW3OSZFP69J5Z6dY/8v9aT/Cv4ntqhgt4VgRA2npBJxbrZCRBfH/PyFv8f4bggz8t/wNltTOWznF6/wAAAABJRU5ErkJggg==" alt="QR Code do Shopping Brasilinos"><p>Aponte a câmera e entre no shopping, onde fica o Bazar da Madalena</p></div>
+      <div class="qrcard"><h3>💬 Falar com a Madalena</h3><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAEk0lEQVR4nO2dS4rDOBBAX40MvbQhB8hRnBvMkZo50tzAPkoO0CAvG2RqFlLJcs+snDBpk6pF01LysA1Fqb6OKA/I/McjNDjuuOOO/2/4IkVugNxYBeqfeVgFlg4R6bD/RMry5Tfv+BlxVGNQVVVlVFXAlvQpf5r/mwCd+vK9jE2nfnbHX4ubIRNhjMAsIjoRlPmaUL1/qNw2aCmG8XfcvOOnw7sfa4UEY7wkgS4x3rsk9N/COAEsXXri1R1/T/yn1gmEJPQJnW+rAAGFFeYhIk++uuPvjKtqguLSJRgjyGcMqhpXkRtBdWKV8r1eVafnXd3xd8TXHJMCILelhKplSdAcuX7ePzR/OouIyPCkqzv+fngHfU0ULwCsoiyrMA8BLXuwLdu88qmf3fFX4ZYbARib4zNU3QqqU681m6L1y+qZE8cPypaq06mm5XIyjmC5OVM4nQiqGoGsjqd+dsdfhedAwlQvYWqWYIyhOUx16kuYUQxe77bO8aOStW6iGrccuYaiV1qXYwTVCI0RdK1z/JDsbJ3qVgIzW2f6N/WJUhuzUplrnePHJJuv6siVSmteFq9vO3/N9GHW8dTP7vir8GLmsMM17zVnKOTgNqsjkJ27HNe61jl+SP5t5qDYupovKXtm4Zqo99TP7vir8I5c2leQ8W6l/XkIyHgXoP/qFFIHfeqg/8p9APqUqzv+nrjZuhyvbm6euXQ5cmjydbXJzqMJxw9Lyfn2xcptoep21m6R65aq83yd4w9IE8PmtJxaA91oKRWrVxSdtAjDtc7xo2JNTgC7UKHZa/vW2z3XOseP4kuHVSRAbgAsImb/VmGMZWSHrJhxldIR9fKbd/yMeFMR24qsbeFrn0Np8npu6xw/LE2lYV8Ma/bGpg5rPSfu1zl+WDogJBnjUGYk5j/LJ1KGYgM6X3P4CmUPlOWSXn3zjp8U5z+zdDVBtzl8zZe9+u/4Y7j1nERo2ohHrXngJku3675zv87x49JM92vT6WTKVT08q/nXbJ7bOscfxkMZAMuyiIgMQXXqvyWbuflqPXdNk/EvuXnHz4XX6kOwEdftSM0Sdkdqr7V84bbO8aNikYOdplttIqdKauG/6XSvHp5rneOHpNGmkrnbJnPaaZ2SQ7aGdvfrHH9ASs7XZiTavvW4tXHaCds0A7itc/ywNH6dau0b1tSMIpah7CavkjyGdfwR2eVLUjsjkeNV8/pKf1Ok6bRzrXP8mOj2OqcJ2GXuipu3E6/DOv6kLHHbc8KuyJ+Xuusvrn14rnWOHxNtxDInViULO4Nnfp2/58Tx58SwgLl0zSjs1uRUA1nvr3P8cTx3OgEgLBdljBfIbUxgL6xbQMa/Lyplb7VXxZ762R1/FV7fX7frJd7msaHO+dfCf7N36md3/Nfg411EPuMq+tfVjllYRT7vHzt19LkJx4/Kz3ewF1mGMvs/ap7WQecBYbx3Sedr6qCPj1/d8ffEs9aVemufOgWF+Zo6nYeQmIcvdBaQ/BsU/bcoS4dkg3fqZ3f8Vfguho3teKzWJuO28WQLX92vc/yoiP9Sp+OOO/4G+D8FYsyYRcSaBgAAAABJRU5ErkJggg==" alt="QR Code do WhatsApp da Madalena"><p>WhatsApp · (43) 98816-3649</p></div>
+      <div class="qrcard"><h3>💬 Falar com o Danyel</h3><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAEi0lEQVR4nO2dTa6rSAxGjxukOwTpLiBLITu76p3BUt4CWoJhJJB7YLso0j0i6c6LYg/eu/wcESTLVf7sKkR5wKY/HqEh8cQTT/x/wxdxu7KJXJcWuQJM/SYi/SZMPYhICywtcXv7lKcn/oE4qnOjqqrKoKpAozp2fqg6N8owg47A3QUd3/rdE38tHoFMBNgEltbcjOlyE6beXc9tEZHr856e+GfjjZqvAT6Q/vxq0bG7ichFFZb2v3t64p+Ct3fHAs0qsIlOV2DqgWHeYBhBnvz0xD8TN6+r5ZPuL3e4Yf5eYflehW5WYGv9vk6B5QlPT/xz8c0GUzsx/PpS+ZkblSsgVzvXItflS+W6tDCJiEj/pKcn/nl465EL8PDV3cz/dOob1M4B0K0orIfA+NbvnvircFNO7E9XToBBV/a8QsdOKzVlvzmVk8TPmUt1c3EuGhPtABfyVHUNN6NR1Rnsanpd4qfMXIpOFbrVw1ztZsf7oNycsS7xs2axbOzWEuvA/Mr8bwYdu7XcvPqYnCNs4ufNHGkshyNRhxjmxuKfDcJ0K3Y4du566XWJn7MYTQ+uZy5V5nVjt2JTv3KBIb0u8dNmY6jO1H7lc7iSOVRpRjnMeV3ip63yK42eExtcbebWFamkKCyW4abXJX7aDmNoTOTGmMN5/ItBuEpzM9Ylft525cQ76PZJWyWkFKkET2lt1pdel/gp83mdeqyr6hAQTmh/lfhng3AqJ4mfNk9LY153UOQ8zEUxgntJL70u8dP4JvLzy5dCWFdJaSi2ZpTpskaV1tqIS/fn63984m+IR3/d0qywfKPTxTNVnfpmhaXHO4iX7xWwcwK066t/fOJvikeqUHIIbwZo6n/+TVfJETbx8xYCcaP7arEquXANOVIKjXOZTST+gEX6EIej/f9PRVjvWlCyIpb4aQuVOFLVYa+IdbE89q5eltX/xB/DS0Us3GzQutK/X4hR96grv/W7J/4qPDro2Ff3r0U51pjr7RsAFL0u53WJn7e9vySSVtiD2yHgFfl4zk6nxB/ElxbobmI1r6kHHReJPXXs8KuspYAoiz3n6Yl/IF71o1dNJiOHAu0x9HmVNud1iZ+28KuouY7A3tBU2VDaiP1qel3iZy2yiaZanuPrJswJ/UJkuEVhSa9L/LRV+aqPnN6yGelDraHssS71usQfsF0giR7haBTWKLeGw1Hpde6nb/3uib8Kr5QTzyH2w30V7LxLetEgkGv/Ez9vd4sNqwVg1cYSh6KFn0uvS/y0aWVlFexo10rPiWo1r8t9ThJ/Uh0WOGx/3dS9dJavdocaRup1iZ+2FmsPBoSlh2FcUbiJsnzb/nVqG3bypQKgLFtsFfvW7574a3Hfgz1MpAe54t+bELnchEFvtkO7V8me9/TEPxtvVEc2sVF3ukReMQJMfdn2BPDy7e/04xN/U3wTkb5R33SYzb+38zODjrZ/cVvvAvBb/fjE3wY/flsnBLrjKuy7JuOsiCX+BLzswb60ZWXOJlX1f7qs/pUdWyN7UdU/+yc9PfHPwyW/1Jl44ol/AP43NPiledBWdOYAAAAASUVORK5CYII=" alt="QR Code do WhatsApp do Danyel"><p>WhatsApp · (43) 99634-3801</p></div>
+      <div class="qrcard"><h3>💠 Pagar com Pix</h3><div class="pix-ph">💠</div><p><strong>EM BREVE</strong> — o código Pix do bazar ainda vai ser gerado</p></div>
+    </div>
+  </div>
+
+  <div id="view-igreja" hidden>
+    <div class="embreve"><span class="big">⛪</span><strong>Em breve!</strong><br>Aqui vai entrar a divulgação da igreja, que fica no mesmo local do bazar.<br>Logo vamos colocar os detalhes: dias e horários dos cultos e como chegar.</div>
+  </div>
+</div>
+<footer>Bazar da Madalena · Shopping Brasilinos · Londrina/PR</footer>
+<script>
+function showTab(t){
+  document.getElementById('view-roupas').hidden=(t!=='roupas');
+  document.getElementById('view-share').hidden=(t!=='share');
+  document.getElementById('view-igreja').hidden=(t!=='igreja');
+  document.getElementById('tab-roupas').classList.toggle('on',t==='roupas');
+  document.getElementById('tab-share').classList.toggle('on',t==='share');
+  document.getElementById('tab-igreja').classList.toggle('on',t==='igreja');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
