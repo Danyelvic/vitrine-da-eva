@@ -7,29 +7,30 @@
 <meta name="description" content="Bazar da Igreja: roupas do bazar da Madalena, na Zona Norte de Londrina/PR. Parte do Shopping Brasilinos.">
 <meta name="theme-color" content="#171233">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:radial-gradient(1200px 600px at 50% -80px,#3b1470 0%,rgba(59,20,112,0) 60%),linear-gradient(180deg,#120e2a 0%,#171233 45%,#0d0a1f 100%); color:#f5f2ff; min-height:100vh; }
-  header { text-align:center; padding:30px 20px 6px; }
-  header .logo { font-size:50px; }
-  header h1 { font-size:31px; font-weight:800; background:linear-gradient(90deg,#22d3ee,#a855f7,#ec4899); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; margin-top:6px; }
-  header p.sub { font-size:16px; color:#d7d2f2; margin-top:6px; line-height:1.5; }
-  .wrap { max-width:640px; margin:0 auto; padding:16px 14px 30px; }
-  .contatos { display:flex; flex-direction:column; gap:10px; margin:14px 0 6px; }
-  .whats { display:flex; align-items:center; justify-content:center; gap:8px; background:#25d366; color:#fff; font-weight:800; font-size:clamp(13.5px,4vw,16.5px); white-space:nowrap; text-decoration:none; padding:14px 18px; border-radius:16px; box-shadow:0 4px 14px rgba(37,211,102,.35); }
-  .whats.sec { background:#2a2560; box-shadow:0 4px 14px rgba(0,0,0,.4); border:1.5px solid #6d64a8; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:linear-gradient(180deg,#eaf4ff 0%,#ffffff 55%,#eef7ff 100%); color:#1e3a5f; min-height:100vh; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 14px 10px; }
+  .backbar { position:sticky; top:0; z-index:60; display:block; text-align:center; padding:15px 10px; background:linear-gradient(90deg,#0284c7,#38bdf8); color:#fff; font-weight:800; font-size:19px; letter-spacing:.4px; text-decoration:none; white-space:nowrap; box-shadow:0 4px 18px rgba(2,132,199,.45); }
+  header { text-align:center; padding:26px 16px 6px; }
+  header h1 { font-size:clamp(26px,6vw,38px); font-weight:900; background:linear-gradient(90deg,#0369a1,#0284c7,#38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap; }
+  .sub { color:#0369a1; font-weight:700; margin-top:4px; font-size:1.02rem; }
+  .desc { color:#51749c; margin-top:8px; font-size:.97rem; line-height:1.55; }
+  .contatos { display:flex; gap:10px; margin:18px 0 4px; }
+  .contato { flex:1; min-width:0; text-align:center; padding:13px 6px; border-radius:14px; color:#fff; font-weight:700; text-decoration:none; font-size:clamp(.78rem,3.4vw,1rem); white-space:nowrap; box-shadow:0 4px 14px rgba(30,58,95,.18); }
+  .c-mad { background:#22c55e; } .c-dany { background:#0284c7; }
   .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px; }
-  .tabbtn { flex:1 1 44%; min-width:0; padding:13px 3px; border-radius:14px; border:2px solid #6d64a8; background:transparent; color:#cfc8ee; font-size:clamp(12.5px,3.6vw,15.5px); white-space:nowrap; font-weight:800; cursor:pointer; font-family:inherit; }
-  .tabbtn.on { background:linear-gradient(90deg,#0891b2,#7c3aed); color:#fff; border-color:transparent; }
-  .embreve { text-align:center; padding:38px 18px; color:#b3aede; font-size:16.5px; line-height:1.6; border:2px dashed #6d64a8; border-radius:18px; margin-top:14px; background:rgba(255,255,255,.03); }
-  .embreve .big { font-size:44px; display:block; margin-bottom:10px; }
-  .qrgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
-  @media (max-width:480px){ .qrgrid{ grid-template-columns:1fr; } }
-  .qrcard { background:#201b40; border:1px solid rgba(255,255,255,.10); border-radius:18px; padding:16px 12px; text-align:center; }
-  .qrcard h3 { font-size:16px; margin-bottom:10px; }
-  .qrcard img { width:100%; max-width:210px; background:#fff; border-radius:10px; padding:6px; }
-  .qrcard p { color:#b3aede; font-size:13.5px; margin-top:8px; line-height:1.5; }
-  .qrcard .pix-ph { height:210px; display:flex; align-items:center; justify-content:center; font-size:52px; background:rgba(255,255,255,.04); border:2px dashed #6d64a8; border-radius:10px; }
-  footer { text-align:center; padding:10px 20px 36px; font-size:13.5px; color:#8f89b5; line-height:1.6; }
+  .tabbtn { flex:1 1 44%; min-width:0; padding:12px 4px; border-radius:12px; border:1px solid #bae6fd; background:#ffffff; color:#0369a1; font-size:clamp(.85rem,3.8vw,1.02rem); font-weight:700; cursor:pointer; white-space:nowrap; box-shadow:0 2px 8px rgba(30,58,95,.08); }
+  .tabbtn.on { background:linear-gradient(90deg,#0284c7,#38bdf8); color:#fff; border-color:transparent; }
+  .embreve { margin-top:14px; background:#ffffff; border:2px dashed #7dd3fc; border-radius:18px; padding:30px 18px; text-align:center; box-shadow:0 4px 16px rgba(30,58,95,.06); }
+  .embreve .big { font-size:44px; margin-bottom:10px; }
+  .embreve p { color:#51749c; line-height:1.6; }
+  .share-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:14px; }
+  .qrcard { background:#ffffff; border:1px solid #dbeafe; border-radius:18px; padding:16px 12px; text-align:center; box-shadow:0 4px 16px rgba(30,58,95,.08); }
+  .qrcard h3 { font-size:16px; margin-bottom:10px; color:#075985; }
+  .qrcard img { width:100%; max-width:210px; background:#fff; border-radius:10px; padding:6px; border:1px solid #e0f2fe; }
+  .qrcard p { color:#51749c; font-size:13.5px; margin-top:8px; line-height:1.5; }
+  .qrcard .pix-ph { height:210px; display:flex; align-items:center; justify-content:center; font-size:52px; background:#f0f9ff; border:2px dashed #7dd3fc; border-radius:10px; }
+  footer { text-align:center; padding:10px 20px 36px; font-size:13.5px; color:#7d9bbd; line-height:1.6; }
 </style>
 </head>
 <body>
@@ -67,7 +68,7 @@
   </div>
 
   <div id="view-sobre" hidden>
-    <div style="margin-top:14px;background:#201b40;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px 18px;text-align:left;line-height:1.65;font-size:1rem;">
+    <div style="margin-top:14px;background:#ffffff;border:1px solid #dbeafe;border-radius:18px;padding:22px 18px;box-shadow:0 4px 16px rgba(30,58,95,.08);text-align:left;line-height:1.65;font-size:1rem;">
       <h2 style="text-align:center;margin-bottom:14px;">💛 Sobre Nós</h2>
       <p style="margin-bottom:12px;">O <strong>Bazar da Igreja</strong> nasceu com um propósito especial: ajudar a manter a nossa igreja de pé.</p>
       <p style="margin-bottom:12px;">O salão onde a igreja se reúne é alugado, e todos os meses é preciso pagar a mensalidade para que as portas continuem abertas. Foi pensando nisso que o bazar foi criado: cada roupa vendida aqui ajuda a pagar o aluguel da igreja e a manter esse lugar de fé, acolhimento e oração funcionando para toda a comunidade.</p>
@@ -79,7 +80,7 @@
     </div>
   </div>
   <div id="view-igreja" hidden>
-    <div style="margin-top:14px;background:#201b40;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px 18px;text-align:center;">
+    <div style="margin-top:14px;background:#ffffff;border:1px solid #dbeafe;border-radius:18px;padding:22px 18px;box-shadow:0 4px 16px rgba(30,58,95,.08);text-align:center;">
       <span style="font-size:44px;display:block;margin-bottom:8px;">⛪</span>
       <p style="font-size:16.5px;color:#d7d2f2;line-height:1.6;">A igreja fica <strong>no mesmo local do Bazar da Igreja</strong>.<br>Você é nosso convidado! 💛</p>
       <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px;">
