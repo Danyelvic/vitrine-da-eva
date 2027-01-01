@@ -48,6 +48,7 @@
     <button class="tabbtn on" id="tab-roupas" onclick="showTab('roupas')">👗 Roupas</button>
     <button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button>
     <button class="tabbtn" id="tab-igreja" onclick="showTab('igreja')">⛪ Igreja</button>
+    <button class="tabbtn" id="tab-sobre" onclick="showTab('sobre')">💛 Sobre Nós</button>
   </div>
 
   <div id="view-roupas">
@@ -63,6 +64,18 @@
     </div>
   </div>
 
+  <div id="view-sobre" hidden>
+    <div style="margin-top:14px;background:#201b40;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px 18px;text-align:left;line-height:1.65;font-size:1rem;">
+      <h2 style="text-align:center;margin-bottom:14px;">💛 Sobre Nós</h2>
+      <p style="margin-bottom:12px;">O <strong>Bazar da Igreja</strong> nasceu com um propósito especial: ajudar a manter a nossa igreja de pé.</p>
+      <p style="margin-bottom:12px;">O salão onde a igreja se reúne é alugado, e todos os meses é preciso pagar a mensalidade para que as portas continuem abertas. Foi pensando nisso que o bazar foi criado: cada roupa vendida aqui ajuda a pagar o aluguel da igreja e a manter esse lugar de fé, acolhimento e oração funcionando para toda a comunidade.</p>
+      <p style="margin-bottom:12px;">O bazar funciona com a ajuda de quem acredita nessa obra: <strong>aceitamos doações de roupas usadas</strong> em bom estado, que são revendidas por um precinho que cabe no bolso — e cada venda vira sustento para a igreja continuar de pé. Então, se você tem roupas paradas no guarda-roupa, doe para o bazar: sua doação abençoa duas vezes, quem compra e a igreja.</p>
+      <p style="margin-bottom:12px;">Quem cuida do bazar com todo carinho é a <strong>Madalena</strong>, responsável por organizar as peças e atender cada pessoa que passa por aqui. E a igreja está sob a responsabilidade do <strong>pastor Francileno</strong>, que conduz esse trabalho com dedicação e amor pela obra de Deus.</p>
+      <p style="margin-bottom:12px;">E essa obra não se faz sozinha: a <strong>Eva</strong>, da <strong>Vitrine da Eva</strong> — que também faz parte do Shopping Brasilinos —, dá um grande auxílio para manter o bazar de pé, ajudando sempre que é preciso. É a família unida, um apoiando o outro, em prol da mesma causa.</p>
+      <p style="margin-bottom:12px;">Comprando ou doando no Bazar da Igreja, você não movimenta só roupas: você abençoa uma obra e ajuda a manter acesa uma luz na vida de muitas pessoas.</p>
+      <p style="text-align:center;"><strong>Agradecemos a sua visita e a sua confiança. Que Deus abençoe você e a sua família! 🙏</strong></p>
+    </div>
+  </div>
   <div id="view-igreja" hidden>
     <div style="margin-top:14px;background:#201b40;border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px 18px;text-align:center;">
       <span style="font-size:44px;display:block;margin-bottom:8px;">⛪</span>
@@ -92,9 +105,11 @@ function showTab(t){
   document.getElementById('view-roupas').hidden=(t!=='roupas');
   document.getElementById('view-share').hidden=(t!=='share');
   document.getElementById('view-igreja').hidden=(t!=='igreja');
+  document.getElementById('view-sobre').hidden=(t!=='sobre');
   document.getElementById('tab-roupas').classList.toggle('on',t==='roupas');
   document.getElementById('tab-share').classList.toggle('on',t==='share');
   document.getElementById('tab-igreja').classList.toggle('on',t==='igreja');
+  document.getElementById('tab-sobre').classList.toggle('on',t==='sobre');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
