@@ -75,8 +75,8 @@ footer{text-align:center;color:var(--muted);padding:26px 12px;font-size:.9rem}
 <h1>Vitrine da <span>Eva</span></h1>
 <p>Perfumes O Boticário, Natura e Eudora — lacrados, pronta entrega</p>
 <div class="contacts">
-<a href="https://wa.me/5543991021266?text=Oi%2C%20Eva!%20Vim%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Eva · (43) 99102-1266</a>
-<a href="https://wa.me/5543996343801?text=Oi%2C%20Danyel!%20Vim%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Danyel · (43) 99634-3801</a>
+<a href="https://wa.me/5543991021266?text=Oi%2C%20Eva!%20Vim%20do%20Shopping%20Brasilinos%2C%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Eva · (43) 99102-1266</a>
+<a href="https://wa.me/5543996343801?text=Oi%2C%20Danyel!%20Vim%20do%20Shopping%20Brasilinos%2C%20pela%20Vitrine%20da%20Eva." target="_blank" rel="noopener">Falar com Danyel · (43) 99634-3801</a>
 </div>
 </header>
 <div class="tabs"><button class="tabbtn on" id="tab-cat" onclick="showTab('cat')">🛍️ Perfumes</button><button class="tabbtn" id="tab-kits" onclick="showTab('kits')">🎁 Kits</button><button class="tabbtn" id="tab-care" onclick="showTab('care')">🧴 Cremes e Cuidados</button><button class="tabbtn" id="tab-about" onclick="showTab('about')">💛 Sobre Nós</button><button class="tabbtn" id="tab-share" onclick="showTab('share')">🔗 Compartilhar</button></div>
@@ -211,7 +211,7 @@ function renderCare(){
  chips(document.getElementById('cbrd'),brands,cfb,v=>{cfb=v;renderCare();});
  chips(document.getElementById('ctipo'),tipos,cft,v=>{cft=v;renderCare();});
 }
-function msg(p){return 'Oi! Quero o '+p.name+' ('+(p.detail||'')+')'+(p.priceCents==null?'':' por '+brl(p.priceCents))+'. Ainda tem disponível?';}
+function msg(p){return 'Vim do Shopping Brasilinos, pela Vitrine da Eva. Quero o '+p.name+' ('+(p.detail||'')+')'+(p.priceCents==null?'':' por '+brl(p.priceCents))+'. Ainda tem disponível?';}
 let cur=null;
 function openModal(p){cur=p;const m=msg(p);
  document.getElementById('mprod').textContent=p.name;
